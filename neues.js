@@ -1,5 +1,11 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.42.1', d: '26. Dezember 2026', n: [],
+  b: ['Überleben: Knopf zum Herstellen und Bauen direkt an der Aufgabe, Essen und Trinken aus dem Rucksack mit einem Tipp',
+    'Überleben: Balken zeigt, wie weit eine Handlung ist. Hinweise bei Hunger, Durst, Kälte und Müdigkeit und vor der Dämmerung',
+    'Überleben: Ein Punkt am Rucksack zeigt, dass du etwas Neues herstellen kannst. Klänge für Aufheben, fertige Aufgaben und Wölfe',
+    'Der Schein von Feuer und Lampen färbt den Boden weicher und weniger grell orange'],
+  f: ['Anzeigen überdeckten sich: FPS, Aufgabe, Wegweiser, Meldungen und Entscheidungen ordnen sich jetzt von selbst an, hochkant und quer'] },
   { v: '0.42.0', d: '26. Dezember 2026', n: [
     'Neuer Modus Überleben: Du wachst allein in der Wildnis auf. Hunger, Durst, Wärme, Kraft und Gesundheit, ein Rucksack, 7 Werkzeuge und Ausrüstungen, Fackel und Verband',
     'Feuer machen, Fleisch braten, Zelt und Lager selbst bauen, jagen und angeln. Nachts kommen Wölfe, sie scheuen Feuer und Fackel',

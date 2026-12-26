@@ -96,3 +96,4 @@ body.walk #vil,body.walk #res{display:none}
 /* Hinweise rutschen unter die Bildrate, sonst verdeckt sie den Text */
 @media (max-width:700px){.mitfps #hint{transform:translate(-50%,28px)}}
 @media(max-width:700px){body.mitfps:not(.ueb) #alert{margin-top:32px}}
+@media(max-height:480px){body:not(.walk) #hud:has(#wk:not([hidden])) #news{display:none}}

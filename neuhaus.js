@@ -54,7 +54,7 @@ vec3 ce_=floor(vOp*vec3(.55,.4,.55)+vec3(.5,.1,.5));gAn=step(h1(ce_+floor(zf*57.
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vMa.z*.35*(1.-gM);')
       .replace('#include <emissivemap_fragment>', `if(art==3)totalEmissiveRadiance+=vCo.rgb*vCo.rgb*(.12+uNight*2.4)*step(.999,vP.x);
 if(art==2){float an_=gAn*uNight;if(vd<uRaum){${RAUMGL}totalEmissiveRadiance*=mix(mix(.85,.05,uNight),1.15,an_);}else totalEmissiveRadiance+=mix(vec3(.05,.07,.09)*(1.-uNight*.8),vec3(1.5,.95,.5),an_);}
-totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.5,.18)*texture2D(uGlow,(vWp.xz+uMap.x)/uMap.y).r*uNight*3.3*exp(-max(0.,vHo-1.2)*.55);`) };
+totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.57,.29)*texture2D(uGlow,(vWp.xz+uMap.x)/uMap.y).r*uNight*3.3*exp(-max(0.,vHo-1.2)*.55);`) };
   m.customProgramCacheKey = () => 'nh4'; mats.add(m);
   const d = m.tief = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }); d.onBeforeCompile = s => { Object.assign(s.uniforms, ST, u, { uSh: U.uSh, uTime: U.uTime, uWind: U.uWind }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + KOPF).replace('#include <begin_vertex>', POS + 'transformed.y+=aSn*uSh*.95/ld;}vWp=vec3(0.);vOn=normal;vHo=vOp.y;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + VARY + 'uniform highp sampler2DArray uKC;uniform float uHoch;uniform vec4 uTuer;').replace('#include <map_fragment>', ART + WEG + 'if(art==1&&texture(uKC,vec3(vUv2,la)).a<.4)discard;if(vP.z<-1.5&&vHo>1.9)discard;') }; d.customProgramCacheKey = () => 'nhd4'; return m
 }
