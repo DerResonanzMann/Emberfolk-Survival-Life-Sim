@@ -23,8 +23,8 @@ function mach(n, k, m, sy) {
 const KEIN = {};
 export function typ(b) {
   const z0 = ART[b.k]; if (z0 === undefined) { const L = MOD[b.k], z = L ? zeitVon(b) : 0, q = TY.get(b); if (q && q.z === z && q.k === b.k) return q.T; let T = null, n = b.k; if (L) for (const [m, a] of L) if (z >= a) n = m; if (HT[n]) { const D = BD[b.k], B = HT[n].b; T = mach(n, b.k, D.w < 3 || b.k === 'flugplatz' || b.k === 'feuer' ? 1 : Math.min(1.04, (D.w + 1.3) / (B[3] - B[0]), (D.d + 1.5) / (B[5] - B[2])), 1) } else KEIN[b.k] = 1; TY.set(b, { z, k: b.k, T }); if (TY.size > 6000) TY.clear(); return T }
-  const s0 = stufe(b), ka = zerfall(b), ep = epoche(b), s = s0 + ka * 10 + ep * 100, q = TY.get(b); if (q && q.s === s && q.k === b.k) return q.T; const D = BD[b.k], r = h1(b.id + .1); let n; {
-    const gross = b.k === 'wohnblock' || b.k === 'hochhaus' || (b.k === 'haus' || b.k === 'stadthaus') && h1(b.id + .8) < .28; n = (gross ? 'm' + 'abc'[r * 3 | 0] : 'e' + 'abc'[r * 3 | 0]) + '_e' + ep + '_s' + s0; if (ka && HT[n + '_k' + ka]) n += '_k' + ka;
+  const s0 = stufe(b), ka = zerfall(b), ep = epoche(b), s = s0 + ka * 10 + ep * 100 + ((b.av ?? -1) + 1) * 10000, q = TY.get(b); if (q && q.s === s && q.k === b.k) return q.T; const D = BD[b.k], r = h1(b.id + .1); let n; {
+    const gross = b.k === 'wohnblock' || b.k === 'hochhaus' || (b.k === 'haus' || b.k === 'stadthaus') && (b.av !== undefined ? b.av > 2 : h1(b.id + .8) < .28), a = 'abc'[b.av !== undefined ? b.av % 3 : r * 3 | 0]; n = (gross ? 'm' : 'e') + a + '_e' + ep + '_s' + s0; if (ka && HT[n + '_k' + ka]) n += '_k' + ka;
   } let T = null; if (HT[n]) { const B = HT[n.replace(/_k\d$/, '')].b; T = mach(n, b.k, Math.min(1.06, (D.w + (b.k === 'huette' || b.k === 'zelt' ? 1.3 : .7)) / (B[3] - B[0]), (D.d + 1) / (HT[n].d ? Math.min(B[5] - B[2], -2 * B[2] + .4) : B[5] - B[2])), b.k === 'zelt' || b.k === 'huette' ? 1 : SY) } TY.set(b, { s, k: b.k, T }); if (TY.size > 6000) TY.clear(); return T
 }
 export const AN = { an: 1 };
@@ -39,9 +39,12 @@ export function teile(b) {
 // Häuser werden mit der Zeit ausgebaut, altern und werden dabei wieder aufgefrischt
 export function extendAusbau(Sim) {
   const F = Sim.prototype.finish, P = Sim.prototype.plan, PL = Sim.prototype.place; Object.assign(Sim.prototype, {
-    place(v, ...a) { const b = PL.call(this, v, ...a); if (b && b.za === undefined) b.za = Math.max(BD[b.k].age, this.ka(v)); return b },
-    finish(b, v, p) { const neu = !b.done; F.call(this, b, v, p); if (neu && b.done && istNeu(b)) { b.hs = b.k === 'huette' ? 2 : 1 } },
-    plan(v) { P.call(this, v); if (!(v.auT > this.t)) { v.auT = this.t + DAY * .5; this.ausbau(v); this.renovieren(v) } },
+    place(v, ...a) { const b = PL.call(this, v, ...a); if (b && b.za === undefined) b.za = Math.max(BD[b.k].age, this.ka(v)); if (b && istNeu(b) && b.av === undefined) this.fassung(v, b); return b },
+    finish(b, v, p) { const neu = !b.done; F.call(this, b, v, p); if (neu && b.done && istNeu(b)) { b.hs = b.k === 'huette' ? h1(b.id + .55) < .45 ? 3 : 2 : h1(b.id + .55) < .3 && b.k !== 'zelt' ? 2 : 1 } },
+    // Nachbarn sollen verschieden aussehen: die Fassung nehmen, die ringsum am seltensten steht
+    fassung(v, b) { const N = b.k === 'haus' || b.k === 'stadthaus' ? 6 : 3, W = Array.from({ length: N }, (_, i) => h1(b.id * 1.7 + i * 3.1) * .5 + (i > 2 ? .35 : 0)); for (const o of v.b) if (o !== b && o.av !== undefined && istNeu(o)) { const d = Math.hypot(o.x - b.x, o.z - b.z); if (d < 60) { const g = 14 / (6 + d); W[o.av % N] += g; if (N > 3) W[(o.av + 3) % N] += g * .3 } } let k = 0; for (let i = 1; i < N; i++) if (W[i] < W[k]) k = i; b.av = k },
+    verschieden(v) { for (const b of v.b) if (b.av === undefined && istNeu(b)) this.fassung(v, b) },
+    plan(v) { if (!v.vsch) { v.vsch = 1; this.verschieden(v) } P.call(this, v); if (!(v.auT > this.t)) { v.auT = this.t + DAY * .5; this.ausbau(v); this.renovieren(v) } },
     ausbau(v) { for (const b of v.b) if (b.done && istNeu(b) && !b.over && !(b.fire > 0) && b.hp > 90 && stufe(b) < 3 && (b.occ || b.fam) && this.r() < .035) { const S = v.store, k = S.bretter > 14 ? 'bretter' : S.holz > 24 ? 'holz' : null; if (!k) return; S[k] -= 5; b.hs = stufe(b) + 1; b.sm = 0; b.mo = 0; b.hu = this.t; this.emit('done', { b }); return } },
     // Läden, Werkstätten und Laternen ziehen mit dem Zeitalter nach, eins nach dem anderen
     renovieren(v) { const a = this.ka(v); for (const b of v.b) if (b.k === 'feuer') b.za = a; else if (b.done && !b.over && MOD[b.k] && b.k !== 'feuer' && (b.za ?? BD[b.k].age) < a && !(b.fire > 0) && this.r() < .12) { const n = typ(b)?.n; b.za = a; const T = typ(b); if (T && T.n !== n) { b.hu = this.t; this.emit('done', { b }); return } } }

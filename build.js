@@ -40,7 +40,7 @@ export function extendBuild(Sim) {
         if (b.clear.some(i => this.w.trees[i].st < 3)) continue;
         if (!b.dug && D.w > 3 && !b.over && b.prog === 0) {
           if (b.dig && b.dig !== p.id && this.byId.get(b.dig)?.digs === b.id) continue; b.dig = p.id; p.digs = b.id;
-          for (let i = 0; i < 3; i++) { const q = this.local(b, (D.w / 2 + .4) * [-1, 1, 0][i], i === 2 ? D.d / 2 + .5 : this.rnd(-1, 1)); this.go(p, q.x, q.z, 0, .5); this.act(p, 'hoe', 3, { tool: 'hoe', face: b, every: 1, on2: () => this.emit('dig', { x: q.x, z: q.z }), free: () => { p.digs = 0 } }) }
+          for (let i = 0; i < 3; i++) { const q = this.local(b, (D.w / 2 + .4) * [-1, 1, 0][i], i === 2 ? D.d / 2 + .5 : this.rnd(-1, 1)); this.go(p, q.x, q.z, 0, .5); this.act(p, 'hoe', 2, { tool: 'hoe', face: b, every: 1, on2: () => this.emit('dig', { x: q.x, z: q.z }), free: () => { p.digs = 0 } }) }
           this.do(p, () => { b.dug = 1; p.digs = 0 }); p.why = `Ebnet den Boden für: ${D.n}`; return true;
         }
         // Erst wenn wirklich alles Material an der Baustelle liegt, wird gebaut
@@ -65,7 +65,7 @@ export function extendBuild(Sim) {
         }
       }
       if (L.length) {
-        const m = {}; for (const b of L) for (const k in b.cost) if ((b.got[k] || 0) < b.cost[k] && v.store[k] < 1) m[k] = 1;
+        const m = {}; for (const b of L) for (const k in b.cost) if (v.store[k] < Math.min(24, b.cost[k] - (b.got[k] || 0))) m[k] = 1;
         const fuer = nur && BD[nur.k].beds ? 'Das eigene Haus' : 'Baustelle'; if (m.holz && this.j_holz(p, v)) { p.why = fuer + ' braucht Holz, fällt einen Baum'; return true } if (m.stein && this.j_stein(p, v)) { p.why = fuer + ' braucht Steine'; return true }
         if (this.vorstufe(p, v, m)) return true; if (m.leder && this.j_jagen(p, v) || m.bretter && this.j_saeger(p, v) || m.quader && this.j_metz(p, v) || m.eisen && this.j_schmelzer(p, v)) return true;
       }

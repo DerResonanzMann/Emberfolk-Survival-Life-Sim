@@ -19,7 +19,7 @@ export function extendWerk(Sim) {
     // Reicht der Rohstoff nicht, wird er erst hergestellt
     vorstufe(p, v, m) { return !!(m.balken && this.j_zimmer(p, v) || m.ziegel && this.j_ziegler(p, v) || m.glas && this.j_glaser(p, v)) },
     // ---------- Teil für Teil: jedes Bauteil wird einzeln vom Stapel geholt, an seine Stelle getragen und dort befestigt
-    teilZahl(b) { const P = partsOf(b), N = b.seq.length; return P ? BD[b.k].beds && BD[b.k].beds < 12 ? clamp(P.parts, Math.min(N, 26), 44) : clamp(P.parts, N, Math.max(N, Math.min(64, Math.round(N * 1.25)))) : N },
+    teilZahl(b) { const P = partsOf(b), N = b.seq.length; return P ? b.k === 'zelt' ? 9 : BD[b.k].beds && BD[b.k].beds < 12 ? clamp(P.parts, 10, 14) : clamp(Math.min(P.parts, Math.round(N * .5)), 10, 26) : N },
     teilBau(p, v, b) {
       const D = BD[b.k], P = partsOf(b); if (!P || D.w < 3 || p.lv || b.k === 'feld' || D.w > 40) return 0; const K = this.teilZahl(b), N = b.seq.length, tj = b.tj || (b.tj = {}), td = b.td || (b.td = {}), f0 = Math.ceil(b.prog * K - 1e-4); let j = -1, k = null;
       for (let i = f0; i < Math.min(K, f0 + 9); i++) { if (td[i] || tj[i] && this.byId.get(tj[i])?.tb === b.id) continue; const u = Math.min(N - 1, Math.floor((i + .5) / K * N)), r = b.seq[u]; if ((b.got[r] || 0) - this.used(b, r, u) <= 0) break; j = i; k = r; break }

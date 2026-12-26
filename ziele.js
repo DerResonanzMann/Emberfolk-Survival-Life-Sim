@@ -10,8 +10,9 @@ export const ZIELE = [
   ['winter', 'schnee', 'Drei Winter', 'Ein armes Dorf im Herbst, die Lager sind fast leer. Bring mindestens die Hälfte durch', 'welt', { orte: 1, season: 2 }],
   ['pest', 'segen', 'Die Seuche', 'Eine Krankheit breitet sich aus. Vier von fünf Menschen müssen überleben', 'stadt', { orte: 2 }],
   ['einheit', 'menschen', 'Ein Bund für alle', 'Mach alle Orte zu Verbündeten, oder besiege sie', 'welt', { orte: 3 }],
-  ['zeit', 'blitz', 'Wettlauf der Zeit', 'Führ dein Dorf als erstes in die Moderne', 'welt', { orte: 3 }]];
-export const FIGUR = new Set(['aufstieg', 'familie']);
+  ['zeit', 'blitz', 'Wettlauf der Zeit', 'Führ dein Dorf als erstes in die Moderne', 'welt', { orte: 3 }],
+  ['ueberleben', 'feuer', 'Überleben', 'Allein in der Wildnis. Sammeln, bauen, jagen, und aus deinem Feuer wird ein Dorf', 'ueberleben', {}]];
+export const FIGUR = new Set(['ueberleben', 'aufstieg', 'familie']);
 export function extendZiel(Sim) {
   const tick = Sim.prototype.tick; Object.assign(Sim.prototype, {
     setZiel(k) {

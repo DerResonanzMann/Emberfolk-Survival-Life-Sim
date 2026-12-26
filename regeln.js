@@ -11,6 +11,8 @@ export const REGELN = [
   ['armut', 'Menschen', 'Armut', 'Manche verlieren alles und leben auf der Straße', [[0, 'Aus'], [.5, 'Selten'], [1, 'Normal'], [2, 'Viel']]],
   ['feste', 'Menschen', 'Feste', 'Weihnachten, Silvester, Frühlingsfest, Mittsommer, Erntedank', [[0, 'Aus'], [1, 'An']]],
   ['zufall', 'Menschen', 'Zufallsereignisse', '', [[0, 'Aus'], [.5, 'Selten'], [1, 'Normal'], [2.5, 'Oft']]],
+  ['takt', 'Orte', 'Tempo des Geschehens', 'Wie viel Arbeit bringt und wie schnell neue Menschen kommen', [[0, 'Gemächlich'], [1, 'Lebendig'], [1.6, 'Rasant']]],
+  ['ent', 'Orte', 'Entscheidungen', 'Orte fragen dich um Rat', [[0, 'Aus'], [.6, 'Selten'], [1, 'Normal'], [1.8, 'Oft']]],
   ['bau', 'Orte', 'Bautempo', '', [[.5, 'Langsam'], [1, 'Normal'], [2, 'Schnell'], [4, 'Sehr schnell']]],
   ['wissen', 'Orte', 'Fortschritt durch die Zeitalter', 'Aus: Die Orte bleiben in ihrer Zeit', [SP.halb, SP.x5, SP.x1, SP.x2, SP.x4]],
   ['frei', 'Orte', 'Baumaterial', 'Immer da: Es muss nichts hergestellt werden', [[0, 'Selbst herstellen'], [1, 'Immer da']]],
