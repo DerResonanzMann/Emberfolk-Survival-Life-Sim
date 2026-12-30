@@ -1,5 +1,18 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.45.0', d: '30. Dezember 2026', n: [
+    'Mitreisende: Beim Start im Überleben wählst du, ob du allein bist oder mit 1 bis 5 Gefährten. Sie folgen dir, sammeln, kämpfen mit und füllen deine Baupläne',
+    'Nach dem ersten Lagerfeuer leben die Gefährten im Dorf und bauen selbst Betten, Bänke, Truhen, Fackeln und mehr. Jeder fängt zu einer anderen Zeit an',
+    'Befehle für die Gefährten mit Q: folgen, warten, Holz oder Stein sammeln',
+    'Zehn neue Bauten: Kiste, Regal, Brennholzstapel, Hackklotz, Unterstand, Sitzbank, Tisch, Kräuterbeet, Webteppich und Zaun',
+    'Heilkräuter und Pilze wachsen im Wald. Hohes Gras lässt sich mit der Axt schneiden und gibt manchmal Fasern',
+    'Alles, was du aufheben kannst, bekommt in deiner Nähe einen hellen Rand. Das Ziel der E-Taste leuchtet gelb'],
+  b: ['Isometrische Sicht am PC: Die Maus ist sofort im Spiel, dreht Figur und Kamera ohne Rechtsklick und bewegt ein Fadenkreuz',
+    'Neue Oberfläche am PC beim Selbststeuern: Kompass, Werkzeugleiste, Werte ohne Kästen und Hinweise direkt am Fadenkreuz. Rucksack und Herstellen in einem Fenster',
+    'Ein Tag dauert beim Selbststeuern jetzt 20 statt 5 Minuten, einstellbar von 10 bis 45. Hunger, Durst und Müdigkeit laufen passend langsamer, und Bewohner gehen in ruhigem Schritt',
+    'Flüssigere Steuerung: weiches Anlaufen, schnelleres Drehen, und zu früh gedrückte Tasten gehen nicht mehr verloren',
+    'Gras bleibt kurz niedergetreten, Büsche rascheln, Vögel fliegen auf, und im Wasser entstehen Ringe und Spritzer'],
+  f: ['Die Figur blieb manchmal in der Haltung mit erhobenem Arm hängen, wenn beide Maustasten gedrückt waren', 'Der Mauszeiger blieb nach dem Schließen eines Fensters manchmal frei'] },
   { v: '0.44.0', d: '30. Dezember 2026', n: [
     'Kleine Steine und Stöcke liegen am Boden und werden von Hand aufgehoben. Büsche geben Zweige und Fasern. Große Felsen brauchen die Steinhacke',
     'Gefällte Bäume verarbeitest du selbst: erst die Äste abschlagen, dann den Stamm mit der Axt in Stücke hacken',
