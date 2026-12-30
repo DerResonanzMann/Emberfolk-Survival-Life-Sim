@@ -29,7 +29,7 @@ export function extendGruen(Sim) {
     beautify(p, v) { const c = v.crisis; if (c && (v.foodDays || 0) > .9) v.crisis = 0; const r = beautify.call(this, p, v); if (c) v.crisis = c; return r },
     villageTick(v, dt) {
       villageTick.call(this, v, dt); if (v.dead || this.night || v.age < 1 || (v.gzT = (v.gzT ?? 4) - dt) > 0) return; const n = this.ofN(v), d = this.R('deko'); v.gzT = 16 / clamp(n / 20, .5, 5) / Math.max(.3, d); if (!d || v.crisis && (v.foodDays || 0) < .9 || (v.gz || 0) >= this.gruenSoll(v) || this.season > 2.9) return;
-      const L = this.of(v); for (let i = 0; i < 24; i++) { const p = this.pick(L); if (p.me || p.army || p.fix || p.inside || p.carry || p.cart || p.car || p.mount || p.szn || p.age < 14 || p.ill > 0 || p.hunger > 62 || p.thirst > 64 || p.bz > this.t || !FREI.test(p.why || '') || dist(p, v) > this.townR(v) + 30) continue; this.abort(p); this.pflanzen(p, v); break }
+      const L = this.of(v); for (let i = 0; i < 24 && L.length; i++) { const p = this.pick(L); if (p.me || p.army || p.fix || p.inside || p.carry || p.cart || p.car || p.mount || p.szn || p.age < 14 || p.ill > 0 || p.hunger > 62 || p.thirst > 64 || p.bz > this.t || !FREI.test(p.why || '') || dist(p, v) > this.townR(v) + 30) continue; this.abort(p); this.pflanzen(p, v); break }
     }
   })
 }

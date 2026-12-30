@@ -1,5 +1,11 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.46.0', d: '30. Dezember 2026', n: [
+    'Neues Ereignis „Ende der Menschen“ unter Welt, Ereignisse: Alle Menschen sterben, danach holt sich die Natur die Orte zurück',
+    'Lichter gehen aus, Straßen brechen auf und wachsen zu, Häuser bekommen Ranken und werden zu Ruinen, Büsche und Bäume wachsen mitten im Ort',
+    'Hasen, Füchse, Rehe, Wildschweine, Pferde und Wölfe ziehen nach und nach in die leeren Orte',
+    'Zeitsprung um 1 oder 5 Jahre, als letzter Mensch durch die Ruinen laufen und zurück zum Stand davor'],
+  b: [], f: ['Beim Selbststeuern am PC lag der Hinweis über dem Kompass', 'Ein leerer Ort konnte einen Fehler auslösen'] },
   { v: '0.45.1', d: '30. Dezember 2026', n: [], b: [],
   f: ['Im Fenster „Diese Welt“ waren am PC die Reiter Natur, Gefahren und Ereignisse nicht zu sehen. Jetzt stehen alle sechs in zwei Reihen sichtbar'] },
   { v: '0.45.0', d: '30. Dezember 2026', n: [
