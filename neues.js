@@ -1,5 +1,15 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.44.0', d: '30. Dezember 2026', n: [
+    'Kleine Steine und Stöcke liegen am Boden und werden von Hand aufgehoben. Büsche geben Zweige und Fasern. Große Felsen brauchen die Steinhacke',
+    'Gefällte Bäume verarbeitest du selbst: erst die Äste abschlagen, dann den Stamm mit der Axt in Stücke hacken',
+    'Baubuch mit Bildern aus dem Spiel. Baupläne leuchten als Modell, das nächste Stück pulsiert, ein Schild zeigt, was noch fehlt, und Stämme fliegen sichtbar an ihren Platz'],
+  b: ['Beim Selbststeuern startet das Spiel immer in der isometrischen Sicht. V oder das Auge wechselt die Sicht','Ich-Sicht neu: Nur noch Arme und Werkzeug sind zu sehen, sie hängen ruhig an der Kamera. Eigene Bewegungen für Fällen, Hacken, Tragen, Aufheben, Pflücken, Essen und Hämmern',
+    'Stämme trägst du in der Ich-Sicht vor dir auf den Armen, sonst auf der Schulter mit festhaltender Hand',
+    'Fackeln brennen mit richtigem Feuer, Funken und Rauch wie das Lagerfeuer, auch die der Bewohner',
+    'Unnötige Berechnungen entfernt, ohne das Bild zu ändern: Bäume außerhalb des Blickfelds, Bodenkacheln hinter der Kamera, Himmel hinter Häusern und am PC verdeckte Innenwände werden nicht mehr gerechnet',
+    'Nachts ist es beim Selbststeuern etwas heller'],
+  f: ['In der Ich-Sicht ragten Kragen, Umhang und Augen der eigenen Figur ins Bild', 'Nachts hing beim Selbststeuern eine Fackel in der Luft'] },
   { v: '0.43.1', d: '30. Dezember 2026', n: [],
   b: ['Tastenhilfe am PC: Beim Selbststeuern stehen alle Tasten links unten im Bild. H blendet sie aus und wieder ein'],
   f: ['Nach einem Update mischte der Browser manchmal alte und neue Dateien. Dann ließ sich die Figur nicht steuern und die Knöpfe fehlten. Jede Version lädt jetzt ihre eigenen Dateien'] },

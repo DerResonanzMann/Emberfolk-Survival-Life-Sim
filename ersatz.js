@@ -29,7 +29,12 @@ export function inHand(V, k, C, e, x, y, z) {
   const L = HAND[k]; if (!L || V.nh.aus) return false; let n = L[0][1]; for (const [a, m] of L) if (e >= a) n = m; const cp = V.cam.position, cd = Math.hypot(x - cp.x, y - cp.y, z - cp.z), E = V.nh.hol(ding(n), cd); if (!E) return false;
   const W = C.W, o = (LINKS[k] ? 5 : 8) * 12, m = new T.Matrix4().set(W[o], W[o + 1], W[o + 2], W[o + 3], W[o + 4], W[o + 5], W[o + 6], W[o + 7], W[o + 8], W[o + 9], W[o + 10], W[o + 11], 0, 0, 0, 1); HM.push([E, m, x, y, z, cd]); return true
 }
-export function haende(V) { for (const [E, m, x, y, z, cd] of HM) if (E.st === 2) V.nh.frei_(E, m, x, y, z, cd * 1.6, [1, 1, 0, 0], [0, 0, .5, y], 3); HM.length = 0 }
+const TIP = new T.Vector3();
+export function haende(V) {
+  let da = 0; const S = V.sim, u = S.ueb, me = V.meId && S.byId.get(V.meId); for (const [E, m, x, y, z, cd] of HM) if (E.st === 2) {
+    V.nh.frei_(E, m, x, y, z, cd * 1.6, [1, 1, 0, 0], [0, 0, .5, y], 3); if (!/torch_[13]$/.test(E.key)) continue; TIP.set(-.21, .81, .62).applyMatrix4(m); const ich = me && Math.hypot(x - (V.fp ? V.cam.position.x : me.sx), z - (V.fp ? V.cam.position.z : me.sz)) < (V.fp ? 2 : .6); if (ich && !S.fackel()) continue; if (ich) da = 1; if (cd < 60) V.fires.push({ x: TIP.x, y: TIP.y, z: TIP.z, s: .8, l: 1, r: ich ? 12 : 5, i: ich ? .72 : .4, t: 1, k: ich ? 0 : 1 })
+  } HM.length = 0; if (!da && me && S.fackel() && !me.inside && me.sx !== undefined) V.fires.push({ x: me.sx + Math.sin(me.sr || 0) * .5, y: S.w.h(me.sx, me.sz) + 1.7, z: me.sz + Math.cos(me.sr || 0) * .5, s: .8, l: 1, r: 12, i: 1 })
+}
 export const hatErsatz = k => !!ERS[k];
 // Welches Modell für welches Exemplar? Gibt false zurück, solange noch eins davon lädt
 function auswahl(V, P) {

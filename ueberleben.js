@@ -20,14 +20,14 @@ const n_ = (S, k) => { const v = S.uebDorf(); return v ? v.b.filter(b => b.k ===
 // Aufgaben der Reihe nach: Titel, Hinweis, erfüllt?, Fortschritt [ist, soll], Belohnung, Wegweiser
 const wn_ = u => (u.g.t_wand || 0) + (u.g.t_tuerw || 0) + (u.g.t_fenw || 0);
 export const AUFGABEN = [
-  ['Sammle 5 Stöcke und 3 Steine', 'Stöcke liegen unter Bäumen, Steine am Fels', (S, p, u) => u.g.holz >= 5 && u.g.stein >= 3, (S, p, u) => [Math.min(5, u.g.holz || 0) + Math.min(3, u.g.stein || 0), 8], { faser: 3 }, (S, p, u) => (u.g.holz || 0) < 5 ? 'baum' : 'fels'],
+  ['Sammle 5 Stöcke und 3 Steine', 'Beides liegt am Boden, Stöcke eher im Wald. Büsche geben auch Zweige und Fasern', (S, p, u) => u.g.holz >= 5 && u.g.stein >= 3, (S, p, u) => [Math.min(5, u.g.holz || 0) + Math.min(3, u.g.stein || 0), 8], { faser: 3 }, (S, p, u) => (u.g.holz || 0) < 5 ? 'stock' : 'stein'],
   ['Baue eine Steinaxt', 'Öffne den Rucksack und leg 2 Stöcke, 2 Steine und 1 Faser auf die Matte', (S, p, u) => u.w.axt, null, { holz: 2 }, null, 'axt'],
   ['Entzünde ein Lagerfeuer', 'Such einen flachen Platz am Wasser. Hier entsteht dein Lager', S => !!S.uebDorf(), null, { beeren: 6 }, null, 'feuer'],
   ['Trink am Ufer und iss etwas', 'Durst kommt schneller als Hunger', (S, p, u) => u.g.trink && u.g.ess, (S, p, u) => [(u.g.trink ? 1 : 0) + (u.g.ess ? 1 : 0), 2], { faser: 3 }, (S, p, u) => u.g.trink ? 'beeren' : 'wasser'],
   ['Baue ein Zelt', '8 Stöcke und 4 Fasern. Fasern stecken in Büschen', (S, p, u) => n_(S, 'zelt') >= 1 || u.g.t_bett, null, { holz: 4 }, null, 'zelt'],
   ['Schlafe bis zum Morgen', 'Geh abends ins Zelt. Ein brennendes Feuer hält Wölfe fern', (S, p, u) => u.g.schlaf >= 1, null, { stein: 3, faser: 2 }],
   ['Baue einen Speer', 'Bald kommen die ersten Wölfe', (S, p, u) => u.w.speer, null, { faser: 4 }, null, 'speer'],
-  ['Fälle einen Baum', 'Nimm die Axt in die Hand und schlag mehrmals zu', (S, p, u) => u.g.baum >= 1, null, { holz: 2 }, () => 'baum'],
+  ['Fälle einen Baum', 'Schlag mit der Axt zu, bis er fällt. Danach Äste ab und den Stamm in Stücke hacken', (S, p, u) => u.g.baum >= 1, null, { holz: 2 }, () => 'baum'],
   ['Lege einen Boden', 'Stell den Bauplan auf und trag 4 Stämme hin, zwei auf einmal', (S, p, u) => u.g.t_boden >= 1, null, { faser: 4 }, null, 'boden'],
   ['Erlege ein Tier', 'Rehe und Hasen fliehen, Wildschweine wehren sich', (S, p, u) => u.g.jagd >= 1, null, { faser: 3 }, () => 'wild'],
   ['Brate Fleisch am Feuer', 'Rohes Fleisch macht kaum satt und schadet dir', (S, p, u) => u.g.brat >= 1, null, { holz: 4 }, () => 'feuer'],
@@ -128,7 +128,7 @@ export function extendUeberleben(Sim) {
     },
     // Wohin zeigt die Marke?
     uebZiel(p) {
-      const u = this.ueb, W = this.w, A = AUFGABEN[u.a], k = A?.[5]?.(this, p, u), v = this.uebDorf(); if (!k) return null; const g = (o, n) => o && { x: o.x, z: o.z, n }; if (k === 'baum') return g(this.nearest(W.trees, p, t => t.st === 0 && t.g > .6 && !(t.stk > this.t), 60), 'Holz'); if (k === 'fels') return g(this.nearest(W.rocks, p, r => r.n > 0 && r.k !== 'coal', 150), 'Stein'); if (k === 'beeren') return g(this.nearest(W.bushes, p, b => !b.gone && b.n >= 1, 90), 'Beeren'); if (k === 'wasser') { const s = this.nearest(W.shore, p, () => true, 200); return g(s, 'Wasser') } if (k === 'wild') return g(this.nearest(this.animals, p, a => a.st !== 'dead' && !a.own && ['deer', 'rabbit', 'boar', 'sheep'].includes(a.k), 260), 'Wild'); if (k === 'feuer') return v && g(v.b.find(b => b.k === 'feuer'), 'Feuer'); if (k === 'rettung') return g(this.byId.get(u.not), 'Hilferuf'); return null
+      const u = this.ueb, W = this.w, A = AUFGABEN[u.a], k = A?.[5]?.(this, p, u), v = this.uebDorf(); if (!k) return null; const g = (o, n) => o && { x: o.x, z: o.z, n }; if (k === 'stock' || k === 'stein') { const q = k === 'stock' ? 'holz' : 'stein'; for (const R of [12, 30, 60]) { const o = this.nearest(this.fundeNah(p.x, p.z, R).filter(f => f.k === q), p, () => true, R); if (o) return g(o, q === 'holz' ? 'Stock' : 'Stein') } return null } if (k === 'baum') return g(this.nearest(W.trees, p, t => t.st === 0 && t.g > .6 && 1, 90), 'Baum'); if (k === 'fels') return g(this.nearest(W.rocks, p, r => r.n > 0 && r.k !== 'coal', 150), 'Stein'); if (k === 'beeren') return g(this.nearest(W.bushes, p, b => !b.gone && b.n >= 1, 90), 'Beeren'); if (k === 'wasser') { const s = this.nearest(W.shore, p, () => true, 200); return g(s, 'Wasser') } if (k === 'wild') return g(this.nearest(this.animals, p, a => a.st !== 'dead' && !a.own && ['deer', 'rabbit', 'boar', 'sheep'].includes(a.k), 260), 'Wild'); if (k === 'feuer') return v && g(v.b.find(b => b.k === 'feuer'), 'Feuer'); if (k === 'rettung') return g(this.byId.get(u.not), 'Hilferuf'); return null
     },
     zielStand() { const z = this.ziel; if (z?.k !== 'ueberleben') return zielStand.call(this); const u = this.ueb; return u ? { x: `Tag ${u.tag + 1}, ${this.uebLeute()} im Lager`, p: u.a / AUFGABEN.length } : null },
     setZiel(k) { if (k === 'ueberleben') { this.ziel = { k, t0: this.t, v: 0, n0: 1, w: 0, s: this.season }; return } return setZiel.call(this, k) }
