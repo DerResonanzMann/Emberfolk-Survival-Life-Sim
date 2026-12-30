@@ -1,5 +1,8 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.43.1', d: '30. Dezember 2026', n: [],
+  b: ['Tastenhilfe am PC: Beim Selbststeuern stehen alle Tasten links unten im Bild. H blendet sie aus und wieder ein'],
+  f: ['Nach einem Update mischte der Browser manchmal alte und neue Dateien. Dann ließ sich die Figur nicht steuern und die Knöpfe fehlten. Jede Version lädt jetzt ihre eigenen Dateien'] },
   { v: '0.43.0', d: '30. Dezember 2026', n: [
     'Überleben ist jetzt ein richtiges Überlebensspiel, am PC und am Handy: Werkzeug in die Hand nehmen, schlagen, blocken, schießen, Stämme schleppen und frei bauen',
     'Drei Sichten beim Selbststeuern: isometrisch, über die Schulter und durch die eigenen Augen. Umschalten mit V oder dem Auge',
