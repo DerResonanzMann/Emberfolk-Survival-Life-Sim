@@ -1,5 +1,7 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.45.1', d: '30. Dezember 2026', n: [], b: [],
+  f: ['Im Fenster „Diese Welt“ waren am PC die Reiter Natur, Gefahren und Ereignisse nicht zu sehen. Jetzt stehen alle sechs in zwei Reihen sichtbar'] },
   { v: '0.45.0', d: '30. Dezember 2026', n: [
     'Mitreisende: Beim Start im Überleben wählst du, ob du allein bist oder mit 1 bis 5 Gefährten. Sie folgen dir, sammeln, kämpfen mit und füllen deine Baupläne',
     'Nach dem ersten Lagerfeuer leben die Gefährten im Dorf und bauen selbst Betten, Bänke, Truhen, Fackeln und mehr. Jeder fängt zu einer anderen Zeit an',

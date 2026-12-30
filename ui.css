@@ -97,3 +97,6 @@ body.walk #vil,body.walk #res{display:none}
 @media (max-width:700px){.mitfps #hint{transform:translate(-50%,28px)}}
 @media(max-width:700px){body.mitfps:not(.ueb) #alert{margin-top:32px}}
 @media(max-height:480px){body:not(.walk) #hud:has(#wk:not([hidden])) #news{display:none}}
+
+/* PC: Reiter umbrechen statt aus dem Bild schieben */
+body.pc #fen.links nav{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}body.pc #fen.links nav button{justify-content:center;padding:0 6px}
