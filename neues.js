@@ -1,5 +1,19 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.43.0', d: '30. Dezember 2026', n: [
+    'Überleben ist jetzt ein richtiges Überlebensspiel, am PC und am Handy: Werkzeug in die Hand nehmen, schlagen, blocken, schießen, Stämme schleppen und frei bauen',
+    'Drei Sichten beim Selbststeuern: isometrisch, über die Schulter und durch die eigenen Augen. Umschalten mit V oder dem Auge',
+    'Freies Bauen mit Baubuch: Boden, Wände mit Tür und Fenster, Dächer, Treppe, Geländer. Teile rasten ein, du füllst den Bauplan Stamm für Stamm, auch mehrere Stockwerke',
+    'Lagerplatz und Schutz: Schlafplatz, Truhe, Stammlager, Werkbank, Regentonne, Beerenbeet, Hasenfalle, Trockengestell, Palisade, Stachelfalle und Fackelständer',
+    'Bäume fallen nach mehreren Axthieben und zerfallen in Stämme, zwei passen auf die Schulter',
+    'Werkmatte im Rucksack: Material antippen und kombinieren. Neu sind Bogen, Pfeile und Dörrfleisch',
+    'Ab der dritten Nacht kommen Räuber. Sie schlagen Wände ein und lassen Beute fallen',
+    'Auch in normalen Welten kannst du beim Laufen sammeln, herstellen und frei bauen, dort ohne Hunger und Überfälle'],
+  b: ['25 statt 19 Aufgaben, alte Spielstände machen an der passenden Stelle weiter',
+    'In der isometrischen Sicht werden Bäume und Häuser vor deiner Figur durchsichtig, unter dem eigenen Dach siehst du ins Haus',
+    'Ausdauer beim Rennen, Schlagen und Springen. Gehen und Rennen sind am PC getrennt, rennen mit Umschalt',
+    'Blühende Bäume haben kleine Blüten statt großer weißer Flächen'],
+  f: ['Der Wegweiser lag im Querformat über den Knöpfen'] },
   { v: '0.42.1', d: '26. Dezember 2026', n: [],
   b: ['Überleben: Knopf zum Herstellen und Bauen direkt an der Aufgabe, Essen und Trinken aus dem Rucksack mit einem Tipp',
     'Überleben: Balken zeigt, wie weit eine Handlung ist. Hinweise bei Hunger, Durst, Kälte und Müdigkeit und vor der Dämmerung',

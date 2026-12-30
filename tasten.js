@@ -5,15 +5,16 @@ export const LEISTE = { 1: 'geld', 2: 'welt', 3: 'village', 4: 'bauen', 5: 'kraf
 export const tasteFuer = b => { for (const k in LEISTE) if (LEISTE[k] === b) return k; return '' };
 export const LISTE = {
   oben: [['Maus', 'Kamera drehen, Klick wählt aus, was in der Bildmitte ist'], ['W A S D', 'Bewegen, mit Umschalt schneller'], ['Q  E', 'Drehen'], ['Mausrad', 'Zoomen'], ['Alt', 'Mauszeiger frei oder wieder einfangen'], ['Leertaste', 'Pause'], ['1  2  3', 'Geld, Welt, Ort'], ['4  5  6', 'Bauen, Kräfte, Laufen'], ['7  8  9', 'Karte, Tempo, Oberfläche ausblenden'], ['+  -', 'Schneller, langsamer'], ['Rechte Maustaste', 'Halten und ziehen: Kamera drehen'], ['P', 'Einstellungen'], ['R  Enter', 'Beim Bauen: drehen, setzen'], ['Esc', 'Schließen']],
-  lauf: [['Maus', 'Umsehen'], ['W A S D', 'Laufen, mit Umschalt rennen'], ['E oder Linksklick', 'Handlung'], ['R', 'Zweite Handlung'], ['Q oder Rechtsklick', 'Alle Möglichkeiten, dann mit 1 bis 9 wählen'], ['F  C  V', 'Zuschlagen, blocken, ausweichen'], ['Leertaste', 'Springen'], ['Alt', 'Mauszeiger frei'], ['P', 'Einstellungen'], ['L oder Esc', 'Laufen beenden']]
+  lauf: [['W A S D', 'Laufen, mit Umschalt rennen'], ['Maus', 'Zielen (isometrisch) oder umsehen'], ['Linksklick', 'Schlagen, fällen, schießen, Bauplan setzen. Halten wiederholt'], ['Rechtsklick', 'Blocken, mit Leertaste ausweichen'], ['E', 'Anfassen, aufheben, Material einsetzen. Halten wiederholt'], ['T', 'Zweite Handlung'], ['Q', 'Alle Möglichkeiten, dann mit 1 bis 9 wählen'], ['B', 'Baubuch'], ['I oder Tab', 'Rucksack und Herstellen'], ['1 bis 6', 'Werkzeug in die Hand nehmen'], ['F', 'Fackel'], ['R', 'Bauplan drehen, sonst Kamera um 90 Grad'], ['X', 'Bauplan abbrechen'], ['G', 'Stämme ablegen'], ['V', 'Sicht: isometrisch, Schulter, Ich'], ['C', 'Ducken'], ['Leertaste', 'Springen'], ['Mausrad', 'Zoomen'], ['Alt', 'Mauszeiger frei'], ['P', 'Einstellungen'], ['L oder Esc', 'Laufen beenden']]
 };
 export class Maus {
   // A: { cv, an, spielt, V, me, opt, tap, braucht, hint }
   constructor(A) {
     this.A = A; this.frei = false; this.warFest = false; const k = this.kreuz = document.createElement('div'); k.id = 'kreuz'; k.hidden = true; document.body.append(k);
     document.addEventListener('pointerlockchange', () => { const f = this.fest; if (!f && !this.selbst && this.A.spielt()) { this.frei = true; this.warFest = false } this.selbst = 0; if (f && !this.gesagt && !this.dreh) { this.gesagt = 1; A.hint('Maus dreht die Kamera. Alt gibt den Mauszeiger frei', 1) } this.zeig() });
-    document.addEventListener('mousemove', e => { if (!this.fest) return; const C = A.V().C, s = .0023 * (A.opt.mausT || 1); if (Math.abs(e.movementX) > 400 || Math.abs(e.movementY) > 400) return; C.tyaw -= e.movementX * s; C.tpit = clamp(C.tpit + e.movementY * s * (A.opt.mausU ? -1 : 1), A.me.on ? .06 : .12, 1.45); if (A.me.on) A.me.turnT = 2.5 });
-    document.addEventListener('mousedown', e => { if (!this.fest) return; e.preventDefault(); if (this.dreh) return; if (A.me.on) { if (e.button === 0) A.me.key('act'); else if (e.button === 2) A.me.key('mehr') } else if (e.button === 0) A.tap(innerWidth / 2, innerHeight / 2) });
+    document.addEventListener('mousemove', e => { if (!this.fest) return; const C = A.V().C, s = .0023 * (A.opt.mausT || 1); if (Math.abs(e.movementX) > 400 || Math.abs(e.movementY) > 400) return; if (A.me.on) { A.me.blick(e.movementX * s, e.movementY * s * (A.opt.mausU ? -1 : 1)); return } C.tyaw -= e.movementX * s; C.tpit = clamp(C.tpit + e.movementY * s * (A.opt.mausU ? -1 : 1), .12, 1.45) });
+    document.addEventListener('mousedown', e => { if (!this.fest) return; e.preventDefault(); if (this.dreh) return; if (A.me.on) A.me.maus(e.button, 1); else if (e.button === 0) A.tap(innerWidth / 2, innerHeight / 2) });
+    document.addEventListener('mouseup', e => { if (this.fest && A.me.on && !this.dreh) A.me.maus(e.button, 0) });
     // Rechte Taste gehört dem Spiel: kein Menü des Browsers, keine Mausgesten (in manchen Browsern schließt Rechtsklick mit Ziehen sonst den Tab)
     addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation() }, true);
     for (const n of ['mousedown', 'mouseup', 'auxclick', 'pointerdown', 'pointerup']) addEventListener(n, e => { if (e.button > 0) { this.rt = performance.now(); if (n !== 'pointerdown' && n !== 'pointerup') e.preventDefault(); if (e.button === 2 && /up$/.test(n)) this.drehAus() } }, { capture: true, passive: false });
@@ -22,7 +23,7 @@ export class Maus {
     const kurz = () => A.an && A.spielt() && performance.now() - (this.rt || -1e9) < 2500; addEventListener('beforeunload', e => { if (!kurz()) return; A.sichern?.(); e.preventDefault(); e.returnValue = '' });
     document.addEventListener('wheel', e => { if (this.fest) { const C = A.V().C; C.td = clamp(C.td * Math.exp(clamp(e.deltaY, -120, 120) * .0016), 4, 460) } }, { passive: true });
   }
-  get an() { return this.A.an && this.A.opt.maus !== 0 } get fest() { return document.pointerLockElement === this.A.cv }
+  get an() { return this.A.an && this.A.opt.maus !== 0 && !(this.A.me?.on && this.A.me.iso) } get fest() { return document.pointerLockElement === this.A.cv }
   fang() { if (!this.an || this.fest || !this.A.spielt() || this.A.braucht()) return false; this.frei = false; try { const r = this.A.cv.requestPointerLock(); r?.catch?.(() => { }) } catch { } return true }
   los() { if (this.fest) { this.selbst = 1; document.exitPointerLock() } }
   // Solange die rechte Taste gehalten wird, dreht die Maus die Kamera
