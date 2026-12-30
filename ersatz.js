@@ -18,9 +18,9 @@ export const ERS = {
 };
 const STARR = /^(fence|dec_|f_|stone1|logpile1|coal1|barrel1|crate1)/, ROLL = /^(car|truck|tractor|policecar|ambulance|firetruck|bus|loco|coach|wagon|cart|coachcart|karre)$/;
 for (const k in ERS) { ERS[k] = ERS[k].map(([e, L]) => [e, L.filter(n => HT[n])]).filter(q => q[1].length); if (!ERS[k].length) delete ERS[k] }
-const EZ = new Map(); let ezT = -1;
+const NULL2 = [0, 0], EZ = new Map(); let ezT = -1;
 // Zeitalter am Ort: das des nächsten Dorfes
-function epAn(V, x, z) { const s = V.sim; if (Math.abs(s.t - ezT) > 5) { EZ.clear(); ezT = s.t } const k = (Math.round(x / 24) + 5000) * 10000 + Math.round(z / 24) + 5000; let e = EZ.get(k); if (e === undefined) { let d = 1e12, b = null; for (const v of s.villages) { if (v.dead) continue; const q = (v.x - x) ** 2 + (v.z - z) ** 2; if (q < d) { d = q; b = v } } e = b ? s.epNr ? s.epNr(b) : 1 : 1; EZ.set(k, e) } return e }
+function epAn(V, x, z) { const s = V.sim; if (Math.abs(s.t - ezT) > 5) { EZ.clear(); ezT = s.t } const k = (Math.round(x / 24) + 5000) * 10000 + Math.round(z / 24) + 5000; let e = EZ.get(k); if (e === undefined) { let d = 1e12, b = null; for (const v of s.villages) { if (v.dead && !s.ende) continue; const q = (v.x - x) ** 2 + (v.z - z) ** 2; if (q < d) { d = q; b = v } } e = b ? s.epNr ? s.epNr(b) : 1 : 1; EZ.set(k, e) } return e }
 const M = new T.Matrix4(), pack = (r, g, b) => { const f = v => Math.round(Math.sqrt(Math.max(0, Math.min(1, v))) * 31); return f(r) * 1024 + f(g) * 32 + f(b) };
 // Werkzeug und Waffen in der Hand: nahe Menschen halten das Modell aus der Bauapp, ferne das einfache aus dem Menschennetz
 const HAND = {}; for (const n in HT) { const q = /^x_w_(\w+)_(\d+)$/.exec(n); if (q) (HAND[q[1]] || (HAND[q[1]] = [])).push([+q[2], n]) } for (const k in HAND) HAND[k].sort((a, b) => a[0] - b[0]);
@@ -48,11 +48,11 @@ function auswahl(V, P) {
 export const ersatzDa = (V, P) => !V.nh.aus && !!ERS[P.name] && auswahl(V, P);
 // Zeichnet die Exemplare eines Behälters mit den neuen Modellen
 export function umleiten(V, P) {
-  if (!ersatzDa(V, P)) return !!P.da_; const nh = V.nh, n = P.n, A = P.m.instanceMatrix.array, a = P.g.getAttribute('iA').array, c = P.g.getAttribute('iC').array, cp = V.cam.position, W = P.wahl, roll = ROLL.test(P.name), R = roll && P.rw || [], neu = roll && [], starr = STARR.test(P.name);
+  if (!ersatzDa(V, P)) return !!P.da_; const nh = V.nh, j_ = nh.ver || 0, wa = j_ > 0 && P.name !== 'huhn' && P.name !== 'ente' ? P.name.startsWith('f_') ? .5 : 1 : 0, n = P.n, A = P.m.instanceMatrix.array, a = P.g.getAttribute('iA').array, c = P.g.getAttribute('iC').array, cp = V.cam.position, W = P.wahl, roll = ROLL.test(P.name), R = roll && P.rw || [], neu = roll && [], starr = STARR.test(P.name);
   for (let i = 0; i < n; i++) {
     const o = i * 16, q = i * 4, E = W[i], x = A[o + 12], y = A[o + 13], z = A[o + 14]; if (!E) continue; M.fromArray(A, o); const cd = Math.hypot(x - cp.x, y - cp.y, z - cp.z), g = E.T.gr || (E.T.gr = Math.max(E.T.hw, E.T.hd) * 2 + E.T.hoch); let r = 0;
     // Räder rollen um den gefahrenen Weg weiter
     if (roll && E.T.H.rd) { let b = R[i]; if (!b || Math.abs(b.x - x) + Math.abs(b.z - z) > 2) b = R.find(k => Math.abs(k.x - x) + Math.abs(k.z - z) < 2); if (b) r = (b.r + ((x - b.x) * A[o + 8] + (z - b.z) * A[o + 10]) / Math.max(1e-4, A[o + 8] ** 2 + A[o + 10] ** 2)) % 1000; neu.push({ x, z, r }) }
-    nh.frei_(E, M, x, y, z, cd * Math.max(1, Math.min(3.2, 5.5 / g)), [Math.min(1, a[q + 3] || 1), 1, 0, r], [0, 0, E.T.H.la ? pack(c[q], c[q + 1], c[q + 2]) : starr ? zufall(Math.round(x * 5) + Math.round(z * 5) * 77) : .5, y], g + 1)
+    const zv = wa ? zufall(Math.round(x * 3) + Math.round(z * 3) * 55) : 0, W4 = wa ? nh.wetter(j_, zv, wa) : NULL2; if (roll && wa) M.elements[13] -= Math.min(.09, j_ * .05); nh.frei_(E, M, x, y, z, cd * Math.max(1, Math.min(3.2, 5.5 / g)), [Math.min(1, a[q + 3] || 1), 1, 0, r], [W4[0], W4[1], E.T.H.la ? pack(c[q], c[q + 1], c[q + 2]) : starr ? zufall(Math.round(x * 5) + Math.round(z * 5) * 77) : .5, y], g + 1); if (wa && roll && j_ > .7 && cd < 70) nh.efeu(E, E.T, { ra: Math.min(.9, (j_ - .6) * .16 * (.4 + zv * 1.2)), id: 0 }, cd, [1, 0, 0, 0], [W4[0], W4[1], zv, y])
   } if (roll) P.rw = neu; return true
 }

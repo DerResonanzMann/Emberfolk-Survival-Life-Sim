@@ -4,7 +4,7 @@ import { DAY } from './time.js';
 const NAH = (a, x, z, r) => a && Math.abs(a.x - x) < r && Math.abs(a.z - z) < r;
 // Was passt gerade? Liefert [Stück, dringend]
 export function stimmung(S, C, spielt) {
-  if (!spielt) return ['titel', 1]; const x = C.x, z = C.z; let v = null, d = 1e9; for (const q of S.villages) if (!q.dead) { const e = Math.hypot(q.x - x, q.z - z); if (e < d) { d = e; v = q } }
+  if (!spielt) return ['titel', 1]; if (S.kol && S.kol.ph > 0) return [S.kol.ph > 3 ? 'trauer' : S.kol.ph > 1 ? 'gefahr' : 'abend', 1]; const x = C.x, z = C.z; let v = null, d = 1e9; for (const q of S.villages) if (!q.dead) { const e = Math.hypot(q.x - x, q.z - z); if (e < d) { d = e; v = q } }
   if (S.wars.some(w => w.ph === 'stellung' || w.ph === 'schlacht' ? !w.A || Math.hypot(w.A.rx - x, w.A.rz - z) < 200 : 0) || S.wk && ['feuer', 'sturm', 'front'].includes(S.wk.ph) && Math.hypot(S.wk.x - x, S.wk.z - z) < 160) return ['krieg', 1];
   if (S.dis.some(q => !(q.dur > DAY * 2) && NAH(q.x === undefined ? v : q, x, z, 130)) || v && d < 90 && v.b.filter(b => b.fire > 0).length > 1) return ['gefahr', 1];
   if (v && d < 110) {

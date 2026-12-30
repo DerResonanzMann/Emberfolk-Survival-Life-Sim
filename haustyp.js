@@ -23,7 +23,7 @@ function mach(n, k, m, sy) {
 const KEIN = {};
 export function typ(b) {
   const z0 = ART[b.k]; if (z0 === undefined) { const L = MOD[b.k], z = L ? zeitVon(b) : 0, q = TY.get(b); if (q && q.z === z && q.k === b.k) return q.T; let T = null, n = b.k; if (L) for (const [m, a] of L) if (z >= a) n = m; if (HT[n]) { const D = BD[b.k], B = HT[n].b; T = mach(n, b.k, D.w < 3 || b.k === 'flugplatz' || b.k === 'feuer' ? 1 : Math.min(1.04, (D.w + 1.3) / (B[3] - B[0]), (D.d + 1.5) / (B[5] - B[2])), 1) } else KEIN[b.k] = 1; TY.set(b, { z, k: b.k, T }); if (TY.size > 6000) TY.clear(); return T }
-  const s0 = stufe(b), ka = zerfall(b), ep = epoche(b), s = s0 + ka * 10 + ep * 100 + ((b.av ?? -1) + 1) * 10000, q = TY.get(b); if (q && q.s === s && q.k === b.k) return q.T; const D = BD[b.k], r = h1(b.id + .1); let n; {
+  const s0 = stufe(b), ka = b.ez !== undefined ? 0 : zerfall(b), ep = epoche(b), s = s0 + ka * 10 + ep * 100 + ((b.av ?? -1) + 1) * 10000, q = TY.get(b); if (q && q.s === s && q.k === b.k) return q.T; const D = BD[b.k], r = h1(b.id + .1); let n; {
     const gross = b.k === 'wohnblock' || b.k === 'hochhaus' || (b.k === 'haus' || b.k === 'stadthaus') && (b.av !== undefined ? b.av > 2 : h1(b.id + .8) < .28), a = 'abc'[b.av !== undefined ? b.av % 3 : r * 3 | 0]; n = (gross ? 'm' : 'e') + a + '_e' + ep + '_s' + s0; if (ka && HT[n + '_k' + ka]) n += '_k' + ka;
   } let T = null; if (HT[n]) { const B = HT[n.replace(/_k\d$/, '')].b; T = mach(n, b.k, Math.min(1.06, (D.w + (b.k === 'huette' || b.k === 'zelt' ? 1.3 : .7)) / (B[3] - B[0]), (D.d + 1) / (HT[n].d ? Math.min(B[5] - B[2], -2 * B[2] + .4) : B[5] - B[2])), b.k === 'zelt' || b.k === 'huette' ? 1 : SY) } TY.set(b, { s, k: b.k, T }); if (TY.size > 6000) TY.clear(); return T
 }

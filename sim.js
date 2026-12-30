@@ -5,6 +5,8 @@ import { extendWahl } from './wahl.js';
 import { extendRuhe } from './ruhe.js';
 import { extendGefolge } from './gefolge.js';
 import { extendEnde } from './ende.js';
+import { extendTruemmer } from './truemmer.js';
+import { extendKollaps } from './kollaps.js';
 import { extendTeile } from './teile.js';
 import { extendTakt } from './takt.js';
 import { extendRitter } from './ritter.js';
@@ -493,6 +495,6 @@ extendBerufe(Sim);
 extendTransport(Sim);
 extendMarkt(Sim);
 extendAusbau(Sim);
-extendHeim(Sim); extendRasen(Sim); extendWinterdienst(Sim); extendHindernis(Sim); extendAlltag(Sim); extendAufrichten(Sim); extendUnwetter(Sim); extendBestattung(Sim); extendSzenen(Sim); extendGeschenke(Sim); extendLebhaft(Sim); extendRitter(Sim); extendWeltkrieg(Sim); extendEngel(Sim); extendGross(Sim); extendTreffen(Sim); extendNatur(Sim); extendGrube(Sim); extendVerkehr(Sim); extendHerbst(Sim); extendVersorgung(Sim); extendFeldzug(Sim); if (!globalThis.EPOCHEN_AUS) { freigeben('antike'); freigeben('zukunft') } extendEpochen(Sim); extendZerfall(Sim); extendGruen(Sim); extendTakt(Sim); extendUeberleben(Sim); extendTeile(Sim); extendWahl(Sim); extendGefolge(Sim); extendRuhe(Sim); extendEnde(Sim);
+extendHeim(Sim); extendRasen(Sim); extendWinterdienst(Sim); extendHindernis(Sim); extendAlltag(Sim); extendAufrichten(Sim); extendUnwetter(Sim); extendBestattung(Sim); extendSzenen(Sim); extendGeschenke(Sim); extendLebhaft(Sim); extendRitter(Sim); extendWeltkrieg(Sim); extendEngel(Sim); extendGross(Sim); extendTreffen(Sim); extendNatur(Sim); extendGrube(Sim); extendVerkehr(Sim); extendHerbst(Sim); extendVersorgung(Sim); extendFeldzug(Sim); if (!globalThis.EPOCHEN_AUS) { freigeben('antike'); freigeben('zukunft') } extendEpochen(Sim); extendZerfall(Sim); extendGruen(Sim); extendTakt(Sim); extendUeberleben(Sim); extendTeile(Sim); extendWahl(Sim); extendGefolge(Sim); extendRuhe(Sim); extendEnde(Sim); extendTruemmer(Sim); extendKollaps(Sim);
 // Das Lauftempo hängt an vielem, was sich selten ändert: kurz merken, bei Last oder Fahrzeug sofort neu
 { const spd = Sim.prototype.spd; Sim.prototype.spd = function (p) { const k = (p.car ? 1 : 0) | (p.wagon ? 2 : 0) | (p.mount ? 4 : 0) | (p.carry ? 8 : 0) | (p.cart ? 16 : 0) | (p.inside ? 32 : 0) | (p.bus ? 64 : 0) | (p.me ? 128 : 0); if (p.spK === k && p.spU > this.t && p.spU < this.t + .5) return p.spV; p.spK = k; p.spU = this.t + .4; return p.spV = spd.call(this, p) } }

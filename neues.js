@@ -1,5 +1,14 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.48.0', d: '31. Dezember 2026', n: [
+    'Gebäude zerbrechen wirklich: Stücke von Dach und Wand brechen mit der Zeit heraus, fallen herunter und bleiben als Trümmer am Haus liegen',
+    'Manche leeren Gebäude stürzen ganz ein, mit Beben, Staubwolke und Lärm. Übrig bleibt ein Haufen aus den eigenen Teilen, der mit Moos, Efeu, Gras, Büschen und Bäumen zuwächst',
+    'Das gilt für alle größeren Gebäude, auch Rathaus, Klinik und Werkstätten, und in bewohnten Orten auch bei Brand, Erdbeben und Krieg',
+    'Neues Ereignis „Zusammenbruch“ unter Welt, Ereignisse: Eine Seuche führt in fünf Abschnitten zum Ende. Kranke vor der Heilstube, Panikkäufe, Flucht und Autounfälle, Straßensperren, Streit, Plünderungen, Brände, Stromausfall und die letzten Überlebenden am Feuer',
+    'Knopf „Zum Geschehen“ springt zum nächsten Schauplatz, „Nächster Abschnitt“ kürzt ab',
+    'Autos, Busse und Wagen rosten, setzen Moos an und werden überwuchert. Auch Bänke, Zäune und Kleinkram bekommen Moos'],
+  b: ['Werkstätten und Hallen verschwinden in verlassenen Orten nicht mehr plötzlich, sie verfallen sichtbar', 'Ampeln und Laternen gehen beim Stromausfall aus'],
+  f: ['In verlassenen Orten wurden moderne Autos zu Oldtimern', 'In einer Welt ohne Menschen tauchten noch Händler und Entscheidungen auf'] },
   { v: '0.47.0', d: '30. Dezember 2026', n: [
     'Echte Kletterpflanzen: Efeu und wilder Wein wachsen in verlassenen Orten an verzweigten Stängeln vom Boden die Wände hoch, über die Dächer und hängen von Kanten herunter',
     'Jedes Haus wächst anders zu, auch Rathaus, Werkstätten und Laternen. Wilder Wein wird im Herbst rot und verliert im Winter sein Laub, Efeu bleibt grün und trägt Schnee'],

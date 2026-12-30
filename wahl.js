@@ -27,6 +27,7 @@ export function extendWahl(Sim) {
     work(p, j) { const x = work.call(this, p, j), v = this.V(p); return v?.eifer > this.t && j === 'bauen' ? x * 2 : x },
     // Echte Zeit zählt, nicht die Spielzeit: bei 100x soll nicht ständig gefragt werden
     wahlTakt(dt, v) {
+      if (this.kol || this.ende) { this.wahl = null; return }
       const w = this.wahl; if (w) { w.r -= dt; if (w.r <= 0) this.wahl = null; return } const h = this.R('ent'); if (!h || !v || v.dead || this.ofN(v) < 4 || this.night) return; this.wahlT = (this.wahlT ?? 40) - dt * h; if (this.wahlT > 0) return; this.wahlT = this.rnd(75, 130);
       const alt = this.wahlA || (this.wahlA = []), L = Object.keys(WAHL).filter(k => !alt.includes(k) && WAHL[k][0](this, v)); if (!L.length) { alt.length = 0; return } const k = this.pick(L); alt.push(k); if (alt.length > 7) alt.shift(); const E = erw(this, v).sort(() => this.r() - .5), o = this.villages.filter(q => q !== v && !q.dead); this.wahl = { k, v: v.id, r: 45, a: E[0]?.id, b: E[1]?.id, o: o.length ? this.pick(o).id : 0 }; this.emit('wahl', {})
     },
