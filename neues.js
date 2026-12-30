@@ -1,5 +1,10 @@
 // Spielversion und was mit den letzten Updates dazukam. Der oberste Eintrag ist die aktuelle Version
 export const NEUES = [
+  { v: '0.47.0', d: '30. Dezember 2026', n: [
+    'Echte Kletterpflanzen: Efeu und wilder Wein wachsen in verlassenen Orten an verzweigten Stängeln vom Boden die Wände hoch, über die Dächer und hängen von Kanten herunter',
+    'Jedes Haus wächst anders zu, auch Rathaus, Werkstätten und Laternen. Wilder Wein wird im Herbst rot und verliert im Winter sein Laub, Efeu bleibt grün und trägt Schnee'],
+  b: ['Büsche wachsen dicht an den Hauswänden, und kahle Erde rund um die Häuser wächst zu', 'Laternen, Ampeln und Scheinwerfer bleiben in der Welt ohne Menschen dunkel'],
+  f: ['In verlassenen Orten klappten Häuser beim Heranzoomen auf, dadurch verschwanden die Pflanzen'] },
   { v: '0.46.0', d: '30. Dezember 2026', n: [
     'Neues Ereignis „Ende der Menschen“ unter Welt, Ereignisse: Alle Menschen sterben, danach holt sich die Natur die Orte zurück',
     'Lichter gehen aus, Straßen brechen auf und wachsen zu, Häuser bekommen Ranken und werden zu Ruinen, Büsche und Bäume wachsen mitten im Ort',
